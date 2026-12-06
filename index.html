@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LKM – Servis pro váš domov</title>
+<meta name="description" content="Malování interiérů i exteriérů, natěračské práce, betonové stěrky a benátský štuk. K tomu drobné opravy elektro, vody a montáž nábytku. Nezávazná cenová nabídka zdarma – volejte 724 953 397.">
+<meta name="theme-color" content="#002349">
+<meta property="og:title" content="LKM – Servis pro váš domov">
+<meta property="og:description" content="Malování, dekorativní stěrky a drobné opravy v domácnosti. Nezávazná cenová nabídka zdarma.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HousePainter","name":"LKM – Servis pro váš domov","description":"Malířské a natěračské práce, dekorativní a betonové stěrky, drobné elektro a instalatérské práce, montáž nábytku.","telephone":"+420724953397","email":"lkm.malovani@seznam.cz","founder":{"@type":"Person","name":"Lukáš Křivský"},"identifier":"IČO 76103161","priceRange":"Nezávazná cenová nabídka zdarma"}
+</script>
+<style>
+/* VOICE  – sebevědomý místní řemeslník: přímý, přátelský, prodejní, žádná vata.
+   IDEA   – stránka se chová jako čerstvě malovaná zeď: tahy štětcem, váleček, který natírá pruh, zeď před a po.
+   PICTURE– maskot z plakátu na tmavě modré zdi se žlutým tahem štětce; interaktivní zeď před/po se stěrkami.
+   COLOUR – tmavá modrá (dominantní), žlutá z plakátu (akcent a plochy), čistá bílá.
+   TYPE   – Barlow Condensed 800 v kapitálkách jako na plakátu, Barlow pro text. LAYOUT – plné pásy přes celou šířku, obsah max 1240 px. */
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--navy:#002349;--navy-d:#001a38;--navy-l:#0c3a6f;--y:#FBBA00;--y-l:#FFD45A;--ink:#12223d;--muted:#4b5872;--line:#dde2ea;--soft:#f5f6f8;--wa:#25D366;--disp:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:Barlow,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.95;text-wrap:balance;letter-spacing:.2px}
+h2{font-size:clamp(38px,4.8vw,62px)}
+p{margin:0}
+.wrap{width:100%;max-width:1288px;margin-inline:auto;padding-inline:max(4vw,18px)}
+.band{padding-block:clamp(72px,9vw,128px)}
+.lead{font-size:clamp(18px,1.5vw,20px);color:var(--muted);max-width:40em;margin-top:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:700 17px/1.1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease;white-space:nowrap}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-y{background:var(--y);color:var(--navy);box-shadow:0 12px 26px -12px rgba(251,186,0,.85)}
+.btn-y:hover{background:var(--y-l)}
+.btn-n{background:var(--navy);color:#fff}
+.btn-n:hover{background:var(--navy-l)}
+.btn-o{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-o:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn-ol{border-color:var(--navy);color:var(--navy)}
+.btn-ol:hover{background:var(--navy);color:#fff}
+.btn-w{background:#fff;color:var(--navy)}
+.btn-w .wa{color:#1faa52}
+.ring svg{animation:ring 4s ease-in-out 2s infinite;transform-origin:50% 60%}
+@keyframes ring{0%,84%,100%{transform:rotate(0)}86%{transform:rotate(-16deg)}88%{transform:rotate(14deg)}90%{transform:rotate(-12deg)}92%{transform:rotate(10deg)}94%{transform:rotate(0)}}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- Sdílené SVG filtry pro tahy štětcem -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .32" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="edge" x="-5%" y="-80%" width="110%" height="260%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".016 .045" numOctaves="4" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="28" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="brush" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".01 .3" numOctaves="3" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".003 .8" numOctaves="2" seed="11" result="s"/>
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.45" result="m"/>
+      <feComposite in="d" in2="m" operator="in"/>
+    </filter>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.4Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-roller" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="19" height="8" rx="2"/><path d="M23 8h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H16v4"/><rect x="13.5" y="19" width="5" height="9" rx="1.5"/></g></symbol>
+    <symbol id="i-trowel" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="M4 28 6.6 15.4 16.6 25.4z"/><path stroke-width="2.4" d="M11.6 20.4 19 13"/><path stroke-width="5" d="M20.5 11.5 26.5 5.5"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 3 7 18h8l-1.5 11L25 13h-8z"/></g></symbol>
+    <symbol id="i-home" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15 16 5l12 10"/><path d="M7 13v14h18V13"/><path d="M16 23.5s-4.5-2.7-4.5-5.6a2.4 2.4 0 0 1 4.5-1.2 2.4 2.4 0 0 1 4.5 1.2c0 2.9-4.5 5.6-4.5 5.6z"/></g></symbol>
+    <symbol id="i-block" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="18" height="24" rx="1.5"/><path d="M11.5 9h2M18.5 9h2M11.5 14h2M18.5 14h2M11.5 19h2M18.5 19h2M14 28v-4h4v4"/></g></symbol>
+    <symbol id="i-shop" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 6.5 5h19L28 12"/><path d="M4 12a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M6 15v12h20V15"/><path d="M13 27v-6h6v6"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 5 7.5v7.5c0 6.5 4.6 10.8 11 13 6.4-2.2 11-6.5 11-13V7.5z"/><path d="m11 16 3.5 3.5 6.5-7"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l4.5 3"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" d="m16 3.5 3.8 7.8 8.6 1.2-6.2 6 1.5 8.5L16 23l-7.7 4 1.5-8.5-6.2-6 8.6-1.2z"/></symbol>
+    <symbol id="i-househeart" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 18 20 6l15 12"/><path d="M9 15.5V34h22V15.5"/></g><path fill="currentColor" d="M20 30s-6.2-3.7-6.2-7.7a3.3 3.3 0 0 1 6.2-1.6 3.3 3.3 0 0 1 6.2 1.6c0 4-6.2 7.7-6.2 7.7z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ HLAVIČKA ============ -->
+<style>
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .3s ease,box-shadow .3s ease}
+.hdr.is-s{background:rgba(0,26,56,.94);box-shadow:0 10px 30px -14px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hdr-in{display:flex;align-items:center;gap:20px;height:78px}
+.logo{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;flex:none}
+.logo img{display:block;height:50px;width:auto}
+.logo small{font:600 14px/1.15 var(--body);color:rgba(255,255,255,.82);max-width:7.5em;padding-left:14px;border-left:1.5px solid rgba(255,255,255,.25)}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:10px 12px;border-radius:10px;transition:background-color .2s}
+.nav a:hover{background:rgba(255,255,255,.1)}
+.hdr .btn{min-height:48px;padding:0 20px;font-size:16px}
+.burger{display:none;width:48px;height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;place-items:center;margin-left:auto}
+.burger span{display:block;width:22px;height:2.5px;background:currentColor;border-radius:2px;box-shadow:0 7px 0 currentColor,0 -7px 0 currentColor;transition:transform .25s,box-shadow .25s}
+.menu-open .burger span{transform:rotate(45deg);box-shadow:0 0 0 currentColor,0 0 0 currentColor}
+.menu-open .burger span::after{content:"";display:block;width:22px;height:2.5px;background:currentColor;border-radius:2px;transform:rotate(-90deg)}
+.mnav{position:fixed;inset:78px 0 auto;z-index:49;background:var(--navy-d);padding:12px max(4vw,18px) 24px;display:grid;gap:4px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;box-shadow:0 30px 40px -20px rgba(0,0,0,.5)}
+.menu-open .mnav{opacity:1;transform:none;visibility:visible}
+.mnav a:not(.btn){color:#fff;text-decoration:none;font:700 24px/1 var(--disp);text-transform:uppercase;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.1)}
+.mnav .btn{margin-top:14px}
+@media (max-width:1150px){.nav{display:none}.burger{display:grid}.hdr-call{display:none!important}}
+@media (min-width:1151px){.mnav{display:none}}
+@media (max-width:1320px){.hdr .logo small{display:none}}
+@media (max-width:420px){.logo img{height:42px}}
+</style>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="LKM – Servis pro váš domov, na začátek stránky">
+      <img src="img/logo/lkm-hlavicka.svg" width="577" height="160" alt="">
+      <small>Servis pro váš domov</small>
+    </a>
+    <nav class="nav" aria-label="Hlavní navigace">
+      <a href="#sluzby">Služby</a>
+      <a href="#realizace">Realizace</a>
+      <a href="#sterky">Stěrky</a>
+      <a href="#pro-koho">Pro koho</a>
+      <a href="#postup">Postup</a>
+      <a href="#otazky">Otázky</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-y ring hdr-call" href="tel:+420724953397"><svg><use href="#i-phone"/></svg>724 953 397</a>
+    <button class="burger" id="burger" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobilní navigace">
+  <a href="#sluzby">Služby</a>
+  <a href="#realizace">Realizace</a>
+  <a href="#sterky">Stěrky</a>
+  <a href="#pro-koho">Pro koho</a>
+  <a href="#postup">Postup</a>
+  <a href="#otazky">Otázky</a>
+  <a href="#kontakt">Kontakt</a>
+  <a class="btn btn-y" href="tel:+420724953397"><svg><use href="#i-phone"/></svg>Zavolat 724 953 397</a>
+</nav>
+
+<main>
+<!-- ============ HERO ============ -->
+<style>
+.hero{position:relative;background:var(--navy);color:#fff;padding-top:118px;overflow:clip;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 600px at 78% 38%,#0d3f78 0%,rgba(13,63,120,0) 62%),radial-gradient(700px 520px at 0% 100%,#00152e 0%,rgba(0,21,46,0) 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(16px,3vw,48px);align-items:end}
+.hero-copy{position:relative;z-index:2;padding-bottom:clamp(84px,8vw,120px);padding-top:clamp(8px,2vw,28px)}
+.tape{display:inline-block;background:#f1e6c3;color:var(--navy);font:700 15.5px/1.2 var(--body);padding:9px 20px 9px 18px;transform:rotate(-2deg);clip-path:polygon(0 8%,3% 0,6% 9%,9% 0,100% 0,97% 12%,100% 25%,97% 38%,100% 52%,97% 66%,100% 80%,97% 92%,100% 100%,0 100%,3% 88%,0 76%,3% 62%,0 48%,3% 34%,0 20%);box-shadow:0 6px 14px -8px rgba(0,0,0,.5);animation:tapeIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tapeIn{from{opacity:0;transform:rotate(-8deg) translateY(-10px) scale(1.06)}to{opacity:1;transform:rotate(-2deg)}}
+.hero-title{font-size:clamp(54px,7.2vw,104px);line-height:.9;margin:22px 0 26px;letter-spacing:-.3px}
+.ht-line{display:block;overflow-x:visible;overflow-y:clip;padding:.12em .14em .03em 0;margin:-.08em -.14em 0 0}
+.ht-line>span{display:inline-block;animation:rise .95s cubic-bezier(.16,.84,.24,1) both;animation-delay:var(--d)}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.paint{position:relative;display:inline-block;isolation:isolate;color:var(--navy);padding:.16em .16em .03em;margin-top:-.1em}
+.paint svg{max-width:none;position:absolute;left:-.14em;top:.02em;width:calc(100% + .3em);height:calc(100% + .02em);z-index:-1;overflow:visible;animation:wipe .75s cubic-bezier(.6,0,.2,1) 1s both}
+@keyframes wipe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+.hero-lead{font-size:clamp(18px,1.45vw,21px);line-height:1.55;color:rgba(255,255,255,.86);max-width:33em;margin-bottom:32px;animation:fadeUp .8s .5s both}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;animation:fadeUp .8s .65s both}
+.hero-proof{list-style:none;display:flex;flex-wrap:wrap;gap:10px 24px;padding:0;margin:30px 0 0;font-weight:600;font-size:16px;color:rgba(255,255,255,.92);animation:fadeUp .8s .8s both}
+.hero-proof li{display:flex;align-items:center;gap:8px}
+.hero-proof svg{width:20px;height:20px;padding:3px;border-radius:50%;background:var(--y);color:var(--navy);flex:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-wa{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:rgba(255,255,255,.85);font-weight:600;font-size:16px;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.3);padding-bottom:2px;animation:fadeUp .8s .75s both}
+.hero-wa:hover{color:#fff;border-color:var(--y)}
+.hero-wa svg{width:20px;height:20px;color:var(--wa)}
+.hero-art{position:relative;justify-self:center;width:min(100%,470px);margin-bottom:clamp(34px,4vw,52px)}
+.swipe{max-width:none;position:absolute;left:-10%;top:30%;width:124%;z-index:0;transform:rotate(-16deg);overflow:visible}
+.swipe path{animation:swipeIn 1s cubic-bezier(.6,0,.2,1) .35s both}
+@keyframes swipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-10% -10% -10% 0)}}
+.mascot-wrap{position:relative;z-index:2;animation:pop 1.1s cubic-bezier(.2,1.25,.35,1) .45s both}
+@keyframes pop{from{opacity:0;transform:translateY(60px) scale(.92)}to{opacity:1;transform:none}}
+.mascot{width:100%;height:auto;filter:drop-shadow(0 28px 26px rgba(0,10,30,.45));animation:bob 5.5s ease-in-out 1.6s infinite;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-1.2deg)}}
+.shadow{position:absolute;left:18%;right:14%;bottom:-6px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,8,24,.55),rgba(0,8,24,0));z-index:1}
+.badge{position:absolute;z-index:3;top:0;right:-4%;width:clamp(104px,10vw,138px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;box-shadow:0 16px 30px -12px rgba(0,0,0,.5);animation:fadeUp .7s 1.3s both}
+.badge svg.ringtxt{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.badge text{font:800 15.2px var(--disp);letter-spacing:1.6px;fill:var(--navy)}
+.badge .bh{width:42%;height:42%;color:var(--y);background:var(--navy);border-radius:50%;padding:10%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bubble{position:absolute;z-index:3;top:-3%;left:-24%;min-width:220px;background:#fff;color:var(--navy);border-radius:20px 20px 6px 20px;padding:14px 20px;font:700 19px/1.25 var(--body);box-shadow:0 16px 30px -14px rgba(0,0,0,.55);animation:bubbleIn .6s cubic-bezier(.2,1.3,.4,1) 1.5s both}
+.bubble::after{content:"";position:absolute;right:-12px;bottom:10px;border:9px solid transparent;border-left:16px solid #fff;border-right:0}
+.bubble small{display:block;font:600 13px/1.2 var(--body);color:var(--muted);margin-bottom:3px}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--y);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes bubbleIn{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+.hero-edge{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:54px;z-index:4;pointer-events:none}
+@media (max-width:860px){
+  .hero{padding-top:100px}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-copy{position:relative;z-index:2;padding-bottom:8px}
+  .hero-art{width:min(80vw,380px);margin-top:8px}
+  .bubble{left:-6%;top:12%;min-width:0;max-width:62%;font-size:16.5px;padding:11px 15px}
+  .badge{right:-6%;top:-2%}
+}
+@media (max-width:520px){.hero-cta .btn{flex:1 1 100%}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="tape">Cenová nabídka zdarma a nezávazně</p>
+      <h1 class="hero-title">
+        <span class="ht-line"><span style="--d:.15s">Proměňte</span></span>
+        <span class="ht-line"><span style="--d:.27s">svůj domov</span></span>
+        <span class="ht-line"><span style="--d:.39s"><span class="paint"><svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#brush)" fill="#FBBA00" d="M6 16 C90 8 180 12 260 9 C320 7 370 10 396 14 L392 50 L398 86 C300 94 200 90 110 93 C60 95 30 92 4 88 L10 52 Z"/></svg>bez starostí</span></span></span>
+      </h1>
+      <p class="hero-lead">Vymaluji, natřu nebo vytvořím designovou stěrku. A když už jsem u vás, zapojím světlo, vyměním baterii nebo smontuji nábytek. Pracuji pečlivě, čistě a po sobě vždy uklidím.</p>
+      <div class="hero-cta">
+        <a class="btn btn-y ring" href="tel:+420724953397"><svg><use href="#i-phone"/></svg>Zavolat 724 953 397</a>
+        <a class="btn btn-o" href="#kontakt">Chci nabídku zdarma</a>
+      </div>
+      <a class="hero-wa" href="https://wa.me/420724953397?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20nez%C3%A1vaznou%20cenovou%20nab%C3%ADdku." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Nebo mi pošlete fotky přes WhatsApp</a>
+      <ul class="hero-proof">
+        <li><svg><use href="#i-check"/></svg>Na čem se domluvíme, to platí</li>
+        <li><svg><use href="#i-check"/></svg>Po práci uklidím</li>
+        <li><svg><use href="#i-check"/></svg>Byty, domy, SVJ i firmy</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <svg class="swipe" viewBox="0 0 600 300" aria-hidden="true"><path filter="url(#brush)" fill="#FBBA00" d="M20 200 C150 150 330 112 590 70 L586 112 L594 150 C380 178 200 215 32 262 L40 232 Z"/></svg>
+      <div class="badge" aria-hidden="true">
+        <svg class="ringtxt" viewBox="0 0 140 140"><defs><path id="bp" d="M70 70 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs><text><textPath href="#bp">KVALITNÍ PRÁCE ✦ S DŮRAZEM NA DETAIL ✦</textPath></text></svg>
+        <svg class="bh"><use href="#i-househeart"/></svg>
+      </div>
+      <p class="bubble" aria-live="off"><small>Lukáš z LKM</small><span id="say">S čím vám pomůžu?</span><i class="caret"></i></p>
+      <div class="mascot-wrap">
+        <img class="mascot" src="mascot.webp" width="520" height="660" alt="Kreslený maskot LKM – malíř v bílé kombinéze a klobouku s vrtačkou a štětcem" fetchpriority="high">
+      </div>
+      <span class="shadow"></span>
+    </div>
+  </div>
+  <svg class="hero-edge" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true"><rect x="-40" y="26" width="1520" height="60" fill="#fff" filter="url(#edge)"/></svg>
+</section>
+
+<!-- ============ VÁLEČEK ============ -->
+<style>
+.roll{background:#fff;padding:clamp(96px,9.5vw,136px) 0 clamp(8px,2vw,24px)}
+.roll-in{position:relative;margin-inline:max(4vw,18px);max-width:1252px}
+@media (min-width:1360px){.roll-in{margin-inline:auto}}
+.roll-t{margin:0;font:800 clamp(34px,6vw,86px)/1 var(--disp);text-transform:uppercase;padding:.24em .34em;letter-spacing:.3px}
+.roll-t i{display:inline-block;width:.32em;height:.32em;border-radius:50%;margin:0 .32em;vertical-align:.18em}
+.roll-base{color:transparent;-webkit-text-stroke:1.5px rgba(0,35,73,.2)}
+.roll-base i{border:1.5px solid rgba(0,35,73,.2)}
+.roll-paint{position:absolute;inset:0;background:var(--y);color:var(--navy);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);border-radius:6px}
+.roll-paint i{background:var(--navy)}
+.roller{position:absolute;top:-10px;bottom:-10px;left:var(--p,0%);width:38px;transform:translateX(-50%);pointer-events:none}
+.roller-cyl{position:absolute;inset:0;border-radius:14px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 2px,transparent 2px 7px) 0 var(--rot,0px)/100% 7px,linear-gradient(90deg,#d99e00,#FBBA00 35%,#ffe08a 55%,#e8a800);box-shadow:inset 0 0 0 2px rgba(0,35,73,.15),6px 10px 18px -8px rgba(0,26,56,.5)}
+.roller-arm{max-width:none;position:absolute;left:50%;bottom:calc(100% - 4px);width:80px;height:125px;overflow:visible}
+@media (max-width:700px){.roller{width:30px}.roller-arm{width:58px;height:90px}}
+</style>
+<section class="roll" aria-label="Co všechno dělám">
+  <div class="roll-in" id="roll">
+    <p class="roll-t roll-base" aria-hidden="true">Malování<i></i>Natěry<i></i>Stěrky<i></i>Elektro<i></i>Voda<i></i>Montáže</p>
+    <p class="roll-t roll-paint">Malování<i></i>Natěry<i></i>Stěrky<i></i>Elektro<i></i>Voda<i></i>Montáže</p>
+    <div class="roller" aria-hidden="true">
+      <svg class="roller-arm" viewBox="0 0 96 150"><path d="M2 150 V128 Q2 118 12 118 H44 Q54 118 54 108 V60" fill="none" stroke="#5d6b80" stroke-width="5" stroke-linecap="round"/><rect x="40" y="0" width="28" height="70" rx="12" fill="#002349"/><rect x="46" y="8" width="5" height="52" rx="2.5" fill="#fff" opacity=".18"/></svg>
+      <div class="roller-cyl"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLUŽBY ============ -->
+<style>
+.svc-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.svc-head .lead{margin:0}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:52px}
+.card{display:flex;flex-direction:column;border-radius:26px;padding:clamp(26px,2.6vw,36px);background:#fff;border:2px solid var(--line)}
+.card .ico{width:60px;height:60px;border-radius:16px;background:var(--y);color:var(--navy);display:grid;place-items:center;flex:none}
+.card .ico svg{width:32px;height:32px}
+.card h3{font-size:clamp(30px,2.6vw,36px);margin:22px 0 10px}
+.card>p{color:var(--muted)}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-weight:500;line-height:1.4}
+.ticks svg{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--navy);color:var(--y);margin-top:1px}
+.ticks b{display:block;font-weight:700}
+.ticks span{color:var(--muted);font-weight:400}
+.card-act{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.card-act .btn{min-height:50px;padding:0 22px;font-size:16px}
+.card-feat{background:var(--navy);color:#fff;border-color:var(--navy);position:relative;overflow:hidden;padding-top:0}
+.card-feat>p{color:rgba(255,255,255,.78)}
+.card-feat .swatch{margin:0 calc(-1 * clamp(26px,2.6vw,36px)) 0;height:150px;position:relative;overflow:hidden}
+.card-feat .swatch img{width:100%;height:100%;object-fit:cover}
+.card-feat .swatch::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(rgba(0,35,73,0),var(--navy))}
+.card-feat .ico{margin-top:-30px;position:relative;z-index:1;box-shadow:0 10px 22px -8px rgba(0,0,0,.5)}
+.card-feat .ticks svg{background:var(--y);color:var(--navy)}
+.card-feat .ticks li{color:#fff}
+@media (max-width:1060px){.svc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.svc-grid .card:last-child{grid-column:1/-1}}
+@media (max-width:760px){.svc-head{grid-template-columns:minmax(0,1fr)}.svc-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="sluzby" style="padding-top:clamp(56px,7vw,96px)">
+  <div class="wrap">
+    <div class="svc-head">
+      <h2>Co pro vás udělám</h2>
+      <p class="lead">Malování a stěrky jsou moje hlavní řemeslo. K tomu zvládnu drobnosti kolem elektriky, vody a montáží, takže nemusíte shánět dalšího řemeslníka.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="card">
+        <span class="ico"><svg><use href="#i-roller"/></svg></span>
+        <h3>Malování a natěry</h3>
+        <p>Interiéry i exteriéry, od jednoho pokoje po celé schodiště.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>Malování interiérů i exteriérů</li>
+          <li><svg><use href="#i-check"/></svg>Opravy zdí a příprava podkladu</li>
+          <li><svg><use href="#i-check"/></svg>Natěračské práce</li>
+          <li><svg><use href="#i-check"/></svg>Příprava prostoru a perfektní úklid po práci</li>
+        </ul>
+        <div class="card-act"><a class="btn btn-n" href="#kontakt" data-svc="Malování a natěry">Poptat malování</a></div>
+      </article>
+      <article class="card card-feat">
+        <div class="swatch"><img id="cardSwatch" alt="" width="600" height="150"></div>
+        <span class="ico"><svg><use href="#i-trowel"/></svg></span>
+        <h3>Dekorativní stěrky</h3>
+        <p>Luxusní povrchy, které z obyčejné stěny udělají ozdobu celé místnosti.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>Betonové stěrky s efektem pohledového betonu</li>
+          <li><svg><use href="#i-check"/></svg>Benátský štuk</li>
+          <li><svg><use href="#i-check"/></svg>Luxusní dekorativní stěrky a omítky</li>
+        </ul>
+        <div class="card-act"><a class="btn btn-y" href="#kontakt" data-svc="Dekorativní stěrka">Poptat stěrku</a><a class="btn btn-o" href="#sterky">Prohlédnout povrchy</a></div>
+      </article>
+      <article class="card">
+        <span class="ico"><svg><use href="#i-bolt"/></svg></span>
+        <h3>Elektro, voda a montáže</h3>
+        <p>Drobnosti, na které doma nemáte čas ani nářadí.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg><div><b>Slaboproud a silnoproud</b><span>Zapojení svítidel, výměna zásuvek, drobné úpravy elektroinstalace</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Drobná údržba</b><span>Výměna vodovodních baterií, silikonování, opravy v domácnosti</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Montáž a opravy</b><span>Sestavení nábytku, vrtání garnýží a poliček</span></div></li>
+        </ul>
+        <div class="card-act"><a class="btn btn-n" href="#kontakt" data-svc="Elektro, voda nebo montáž">Poptat opravu</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REALIZACE ============ -->
+<style>
+.gal-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+.gal-head .lead{margin-top:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.flt{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);font:600 16px var(--body);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s;white-space:nowrap}
+.flt:hover{border-color:var(--navy)}
+.flt[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.flt span{opacity:.6;font-weight:500;margin-left:6px}
+.gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(230px,21vw,300px);grid-auto-flow:dense;gap:16px;margin-top:40px}
+.pj{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:pointer;background:var(--soft);text-align:left;color:#fff;font:inherit;isolation:isolate}
+.pj.tall{grid-row:span 2}
+.pj[hidden]{display:none}
+.pj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:-2}
+.pj::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,26,56,0) 40%,rgba(0,26,56,.9) 100%)}
+.pj:hover img,.pj:focus-visible img{transform:scale(1.05)}
+.pj-n{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;background:var(--y);color:var(--navy);font:700 14px/1 var(--body);padding:8px 12px;border-radius:999px}
+.pj-n svg{width:16px;height:16px}
+.pj-t{position:absolute;left:20px;right:20px;bottom:18px}
+.pj-t b{display:block;font:800 clamp(24px,2vw,30px)/1 var(--disp);text-transform:uppercase;text-wrap:balance}
+.pj-t span{display:block;margin-top:6px;font-size:15px;line-height:1.35;color:rgba(255,255,255,.86)}
+.pj-cta{background:var(--navy);color:#fff;border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;position:relative;overflow:hidden}
+.pj-cta b{display:block;font:800 clamp(26px,2.2vw,32px)/1 var(--disp);text-transform:uppercase;text-wrap:balance}
+.pj-cta p{color:rgba(255,255,255,.78);font-size:16px;margin-top:8px}
+.pj-cta .btn{min-height:48px;font-size:16px;padding:0 14px;flex:1 1 140px}
+.pj-acts{display:flex;flex-wrap:wrap;gap:10px}
+.pj-cta .av{position:absolute;right:-16px;top:-16px;width:116px;height:116px;border-radius:50%;background:var(--y);overflow:hidden}
+.pj-cta .av img{width:100%;height:100%;object-fit:cover}
+.pj-cta>div:first-child{padding-right:84px}
+@media (max-width:1000px){.gal-head{grid-template-columns:minmax(0,1fr)}.filters{justify-content:flex-start}.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.gal-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1 * max(4vw,18px));padding:0 max(4vw,18px) 6px;scroll-padding-inline:max(4vw,18px);scrollbar-width:none}.gal-grid::-webkit-scrollbar{display:none}.pj,.pj-cta{flex:0 0 84%;height:auto;aspect-ratio:4/5;scroll-snap-align:start}.pj-cta{aspect-ratio:auto}.filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * max(4vw,18px));padding:2px max(4vw,18px);scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.flt{flex:none}}
+/* prohlížeč fotek */
+.lb{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(0,14,32,.97);color:#fff;overflow:hidden}
+.lb::backdrop{background:rgba(0,14,32,.85)}
+.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:lbIn .3s ease both}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+.lb-top{display:flex;align-items:center;gap:16px;padding:14px max(3vw,16px)}
+.lb-top div{flex:1}
+.lb-top b{display:block;font:800 clamp(22px,2.2vw,30px)/1.05 var(--disp);text-transform:uppercase}
+.lb-top span{font-size:15px;color:rgba(255,255,255,.72)}
+.lb-x{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.lb-x:hover{background:var(--y);color:var(--navy)}
+.lb-x svg{width:22px;height:22px}
+.lb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:none}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 max(3vw,16px)}
+.lb-slide img{max-width:100%;max-height:calc(100vh - 180px);max-height:calc(100dvh - 180px);width:auto;height:auto;object-fit:contain;border-radius:12px}
+.lb-bot{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.lb-nav{width:56px;height:56px;border-radius:50%;border:0;background:var(--y);color:var(--navy);cursor:pointer;display:grid;place-items:center}
+.lb-nav:disabled{opacity:.3;cursor:default}
+.lb-nav svg{width:26px;height:26px}
+.lb-i{min-width:70px;text-align:center;font:700 17px var(--body)}
+</style>
+<section class="band" id="realizace" style="padding-top:clamp(24px,3vw,48px)">
+  <div class="wrap">
+    <div class="gal-head">
+      <div>
+        <h2>Hotové zakázky</h2>
+        <p class="lead">Skutečné fotky z mých zakázek, žádná fotobanka. Klepněte na zakázku a projděte si všechny fotky.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filtr zakázek"></div>
+    </div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+</section>
+<dialog class="lb" id="lb" aria-labelledby="lbTitle">
+  <div class="lb-top"><div><b id="lbTitle"></b><span id="lbText"></span></div><button class="lb-x" id="lbClose" type="button" aria-label="Zavřít prohlížeč fotek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="lb-track" id="lbTrack" tabindex="-1"></div>
+  <div class="lb-bot">
+    <button class="lb-nav" id="lbPrev" type="button" aria-label="Předchozí fotka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <span class="lb-i" id="lbIdx" aria-live="polite">1 / 1</span>
+    <button class="lb-nav" id="lbNext" type="button" aria-label="Další fotka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+
+<!-- ============ STĚRKY: PŘED / PO ============ -->
+<style>
+.fin{background:var(--navy);color:#fff;position:relative;overflow:clip}
+.fin .lead{color:rgba(255,255,255,.8)}
+.fin-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,4vw,64px);align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 26px}
+.tab{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:600 16.5px var(--body);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.tab:hover{border-color:#fff}
+.tab[aria-selected=true]{background:var(--y);border-color:var(--y);color:var(--navy)}
+.fin-panel h3{font-size:clamp(30px,2.8vw,38px);margin-bottom:12px}
+.fin-panel p{color:rgba(255,255,255,.82)}
+.fits{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 26px}
+.fits li{font-size:15px;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1)}
+.ba{position:relative;aspect-ratio:16/11;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.7);background:#c9c2b4;user-select:none;-webkit-user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-before{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35);pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:var(--x,50%);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--y);color:var(--navy);display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(0,0,0,.55);pointer-events:none;transition:transform .2s}
+.ba-knob svg{width:30px;height:30px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.ba input:focus-visible~.ba-knob{outline:3px solid #fff;outline-offset:4px}
+.ba input:active~.ba-knob{transform:scale(1.08)}
+.ba-tag{position:absolute;top:16px;padding:6px 14px;border-radius:999px;background:rgba(0,26,56,.8);color:#fff;font:700 15px var(--body);pointer-events:none}
+.ba-tag.l{left:16px}.ba-tag.r{right:16px;background:var(--y);color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;min-height:44px}
+.chips[hidden]{display:flex;visibility:hidden}
+.chips span{font-size:15px;font-weight:600;color:rgba(255,255,255,.8);margin-right:4px}
+.chip{width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,255,255,.25);cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
+.chip:hover{transform:scale(1.1)}
+.chip[aria-pressed=true]{border-color:#fff;transform:scale(1.12)}
+.fin-note{font-size:14px;color:rgba(255,255,255,.6);margin-top:14px}
+@media (max-width:900px){.fin-grid{grid-template-columns:minmax(0,1fr)}.ba{aspect-ratio:4/3.2}}
+</style>
+<section class="band fin" id="sterky">
+  <div class="wrap fin-grid">
+    <div>
+      <h2>Stěny, které nejsou jen bílé</h2>
+      <p class="lead">Dekorativní stěrka dodá místnosti charakter, který obyčejná malba nedá. Posuňte žlutý jezdec a porovnejte okoukanou zeď s novým povrchem.</p>
+      <div class="tabs" role="tablist" aria-label="Typ povrchu">
+        <button class="tab" role="tab" id="t-beton" aria-controls="finPanel" aria-selected="true" data-fin="beton">Betonová stěrka</button>
+        <button class="tab" role="tab" id="t-stuk" aria-controls="finPanel" aria-selected="false" data-fin="stuk" tabindex="-1">Benátský štuk</button>
+        <button class="tab" role="tab" id="t-malba" aria-controls="finPanel" aria-selected="false" data-fin="malba" tabindex="-1">Malba v barvě</button>
+      </div>
+      <div class="fin-panel" id="finPanel" role="tabpanel" aria-labelledby="t-beton" aria-live="polite">
+        <h3 id="finName">Betonová stěrka</h3>
+        <p id="finText">Vzhled pohledového betonu bez betonování. Stěrka se nanáší ručně v několika vrstvách, takže každá stěna je originál s jemnou kresbou a matným povrchem.</p>
+        <ul class="fits" id="finFits"><li>Obývák</li><li>Stěna za televizí</li><li>Chodba</li><li>Kancelář a provozovna</li></ul>
+        <a class="btn btn-y" href="#kontakt" id="finCta" data-svc="Dekorativní stěrka">Chci tenhle povrch</a>
+      </div>
+    </div>
+    <div>
+      <div class="ba" id="ba" style="--x:50%">
+        <img id="baAfter" alt="Ilustrace stěny po úpravě">
+        <img id="baBefore" class="ba-before" alt="Ilustrace staré popraskané stěny před úpravou">
+        <span class="ba-tag l">Před</span><span class="ba-tag r">Po</span>
+        <input type="range" min="0" max="100" value="50" step="1" id="baRange" aria-label="Porovnání stěny před a po úpravě">
+        <span class="ba-line"></span>
+        <span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="chips" id="chips" hidden><span>Odstín:</span></div>
+      <p class="fin-note">Náhled je ilustrace povrchu, ne fotografie z realizace.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRO KOHO ============ -->
+<style>
+.who-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:52px}
+.who-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;background:var(--soft)}
+.who .ico{width:70px;height:70px;border-radius:50%;background:var(--navy);color:var(--y);display:grid;place-items:center;margin:-38px 0 18px 22px;position:relative;border:5px solid #fff}
+.who .ico svg{width:36px;height:36px}
+.who h3{font-size:clamp(28px,2.4vw,34px);margin-bottom:10px}
+.who p{color:var(--muted)}
+@media (max-width:860px){.who-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="pro-koho">
+  <div class="wrap">
+    <h2>Pro domácnosti, bytové domy i firmy</h2>
+    <p class="lead">Malování bez starostí, ať jde o jeden pokoj, celé schodiště, nebo kancelář. Vždy s důrazem na kvalitu provedení a čistotu.</p>
+    <div class="who-grid">
+      <div class="who rv"><img class="who-img" src="img/realizace/who-byty.webp" width="800" height="600" alt="Vymalovaný pokoj v bytě" loading="lazy"><span class="ico"><svg><use href="#i-home"/></svg></span><h3>Byty a rodinné domy</h3><p>Výmalba pokoje i celého domu, opravy zdí, stěrky a drobná údržba, kterou odkládáte.</p></div>
+      <div class="who rv" style="--d:.12s"><img class="who-img" src="img/realizace/who-domy.webp" width="800" height="600" alt="Schodiště bytového domu se žlutým soklem" loading="lazy"><span class="ico"><svg><use href="#i-block"/></svg></span><h3>Společné prostory domů</h3><p>Chodby, schodiště a sklepy bytových domů. Pro SVJ, družstva i správce nemovitostí.</p></div>
+      <div class="who rv" style="--d:.24s"><img class="who-img" src="img/realizace/who-firmy.webp" width="800" height="600" alt="Vymalovaná kancelář" loading="lazy"><span class="ico"><svg><use href="#i-shop"/></svg></span><h3>Firmy, kanceláře a provozovny</h3><p>Malování a údržba prostor, termín domluvíme tak, aby vás práce co nejméně omezovala.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROČ LKM ============ -->
+<style>
+.why{background:var(--y);color:var(--navy);position:relative}
+.why .edge{position:absolute;left:0;right:0;width:100%;height:46px;pointer-events:none}
+.why .edge.t{top:-44px}.why .edge.b{bottom:-44px;transform:scaleY(-1)}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:52px}
+.pillar .ico{width:78px;height:78px;border-radius:22px;background:var(--navy);color:var(--y);display:grid;place-items:center;transform:rotate(-4deg)}
+.pillar:nth-child(2) .ico{transform:rotate(3deg)}
+.pillar .ico svg{width:42px;height:42px}
+.pillar h3{font-size:clamp(38px,3.6vw,52px);margin:26px 0 8px}
+.pillar p{font-size:20px;font-weight:500;line-height:1.4}
+.why-more{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:48px 0 0}
+.why-more li{display:flex;align-items:center;gap:8px;font-weight:700;padding:10px 18px 10px 12px;border-radius:999px;border:2px solid var(--navy)}
+.why-more svg{width:22px;height:22px;padding:3px;border-radius:50%;background:var(--navy);color:var(--y)}
+@media (max-width:860px){.why-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band why" id="proc">
+  <svg class="edge t" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><rect x="-40" y="22" width="1520" height="60" fill="#FBBA00" filter="url(#edge)"/></svg>
+  <div class="wrap">
+    <h2>Proč si vybrat LKM</h2>
+    <div class="why-grid">
+      <div class="pillar rv"><span class="ico"><svg><use href="#i-shield"/></svg></span><h3>Spolehlivost</h3><p>Na čem se domluvíme, to platí.</p></div>
+      <div class="pillar rv" style="--d:.12s"><span class="ico"><svg><use href="#i-clock"/></svg></span><h3>Rychlost</h3><p>Zakázky řeším flexibilně a včas.</p></div>
+      <div class="pillar rv" style="--d:.24s"><span class="ico"><svg><use href="#i-star"/></svg></span><h3>Poctivá práce</h3><p>Kvalitně, čistě a s radostí.</p></div>
+    </div>
+    <ul class="why-more">
+      <li><svg><use href="#i-check"/></svg>Férové jednání</li>
+      <li><svg><use href="#i-check"/></svg>Dlouholeté zkušenosti</li>
+      <li><svg><use href="#i-check"/></svg>Čistá a pečlivá práce</li>
+      <li><svg><use href="#i-check"/></svg>Kvalitní práce s důrazem na detail</li>
+    </ul>
+  </div>
+  <svg class="edge b" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><rect x="-40" y="22" width="1520" height="60" fill="#FBBA00" filter="url(#edge)"/></svg>
+</section>
+
+<!-- ============ POSTUP ============ -->
+<style>
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;padding:0;margin:60px 0 0;position:relative}
+.steps::before,.steps::after{content:"";position:absolute;top:27px;left:28px;right:28px;height:6px;border-radius:6px;background:rgba(0,35,73,.1)}
+.steps::after{background:var(--y);transform-origin:left;transform:scaleX(var(--k,0));transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.steps.in{--k:1}
+.step{position:relative;z-index:1}
+.step .num{width:60px;height:60px;border-radius:50%;background:var(--navy);color:var(--y);font:800 28px/1 var(--disp);display:grid;place-items:center;border:5px solid #fff;margin:-2px 0 18px -2px}
+.step h3{font-size:26px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:16.5px}
+@media (max-width:960px){
+  .steps{grid-template-columns:minmax(0,1fr);gap:28px}
+  .steps::before,.steps::after{top:28px;bottom:28px;left:27px;right:auto;width:6px;height:auto}
+  .steps::after{transform-origin:top;transform:scaleY(var(--k,0))}
+  .step{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 18px}
+  .step .num{grid-row:span 2;margin:0}
+  .step h3{align-self:end;margin-top:4px}
+}
+</style>
+<section class="band" id="postup" style="padding-top:clamp(96px,11vw,150px)">
+  <div class="wrap">
+    <h2>Jak to probíhá</h2>
+    <p class="lead">Od prvního telefonu po uklizený byt. Vy řeknete, co potřebujete, o zbytek se postarám.</p>
+    <ol class="steps" id="steps">
+      <li class="step"><span class="num">1</span><h3>Ozvete se</h3><p>Zavolejte, napište, nebo pošlete pár fotek přes WhatsApp.</p></li>
+      <li class="step"><span class="num">2</span><h3>Nabídka zdarma</h3><p>Domluvíme rozsah a termín. Cenovou nabídku dostanete zdarma a nezávazně.</p></li>
+      <li class="step"><span class="num">3</span><h3>Příprava</h3><p>Připravím prostor i podklad, aby se nic neušpinilo a výsledek vydržel.</p></li>
+      <li class="step"><span class="num">4</span><h3>Práce</h3><p>Pečlivě, v domluveném termínu a s důrazem na každý detail.</p></li>
+      <li class="step"><span class="num">5</span><h3>Úklid a předání</h3><p>Po sobě uklidím a hotovou práci spolu projdeme.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ OTÁZKY ============ -->
+<style>
+.faq{background:var(--soft)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,80px);align-items:start}
+.faq-side p{color:var(--muted);margin:18px 0 26px}
+.faq-list details{border-bottom:2px solid var(--line)}
+.faq-list details:first-child{border-top:2px solid var(--line)}
+.faq-list summary{list-style:none;cursor:pointer;padding:22px 56px 22px 0;font:700 clamp(18px,1.5vw,21px)/1.35 var(--body);color:var(--navy);position:relative}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";position:absolute;right:4px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12M6 12h12' stroke='%23002349' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/20px no-repeat;transition:transform .3s}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list details p{padding:0 56px 24px 0;color:var(--muted);max-width:44em}
+@media (max-width:860px){.faq-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band faq" id="otazky">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <h2>Časté otázky</h2>
+      <p>Nenašli jste odpověď? Zavolejte, rád vám poradím i s tím, co zatím jen zvažujete.</p>
+      <a class="btn btn-n ring" href="tel:+420724953397"><svg><use href="#i-phone"/></svg>724 953 397</a>
+    </div>
+    <div class="faq-list">
+      <details open><summary>Kolik stojí cenová nabídka?</summary><p>Nic. Nabídku připravím zdarma a nezávazně. Stačí zavolat, nebo poslat pár fotek a přibližné rozměry přes WhatsApp.</p></details>
+      <details><summary>Uklidíte po sobě?</summary><p>Ano. Příprava prostoru na začátku a perfektní úklid na konci k mé práci patří.</p></details>
+      <details><summary>Vezmete i drobnou zakázku?</summary><p>Ano. Kromě malování dělám i drobnou údržbu: výměnu vodovodní baterie, silikonování, zapojení svítidla, výměnu zásuvky, pověšení garnýže nebo poliček a sestavení nábytku.</p></details>
+      <details><summary>Malujete i společné prostory a kanceláře?</summary><p>Ano. Maluji chodby, schodiště a sklepy bytových domů i firmy, kanceláře a provozovny. Termín domluvíme tak, aby vás práce co nejméně omezovala.</p></details>
+      <details><summary>Jaký je rozdíl mezi betonovou stěrkou a benátským štukem?</summary><p>Betonová stěrka má matný, surový vzhled pohledového betonu a sedne do moderních i industriálních interiérů. Benátský štuk je hladký, jemně lesklý a připomíná leštěný mramor. Rád vám poradím, co se k vašemu prostoru hodí víc.</p></details>
+      <details><summary>Jak rychle můžete začít?</summary><p>Zakázky řeším flexibilně a včas. Konkrétní termín domluvíme po telefonu podle rozsahu práce.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VELKÁ VÝZVA ============ -->
+<style>
+.final{background:var(--navy);color:#fff;position:relative;overflow:clip;isolation:isolate;padding-bottom:0}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 500px at 85% 70%,#0d3f78,rgba(13,63,120,0))}
+.final-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:32px;align-items:end}
+.final-copy{padding-bottom:clamp(72px,9vw,128px)}
+.final h2{font-size:clamp(42px,5.6vw,78px);max-width:13em}
+.pill{display:inline-block;background:var(--y);color:var(--navy);padding:.02em .22em .04em;border-radius:.16em;transform:rotate(-3deg);margin-left:.12em}
+.bigphone{display:inline-flex;align-items:center;gap:.25em;margin:30px 0 28px;font:800 clamp(52px,7.6vw,108px)/1 var(--disp);color:var(--y);text-decoration:none;letter-spacing:1px}
+.bigphone svg{width:.62em;height:.62em;flex:none}
+.bigphone:hover{color:var(--y-l)}
+.final-cta{display:flex;flex-wrap:wrap;gap:12px}
+.final-art{position:relative;align-self:end;justify-self:end;width:min(100%,360px)}
+.final-art img{width:100%;height:auto;margin-bottom:-6%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
+.final-art .swipe2{max-width:none;position:absolute;left:-8%;width:122%;top:40%;transform:rotate(-10deg);z-index:-1;overflow:visible}
+@media (max-width:860px){.final-grid{grid-template-columns:minmax(0,1fr)}.final-copy{padding-bottom:0}.final-art{justify-self:center;width:min(70vw,300px);margin-top:12px}}
+@media (max-width:520px){.final-cta .btn{flex:1 1 100%}}
+</style>
+<section class="band final" id="zavolejte">
+  <div class="wrap final-grid">
+    <div class="final-copy">
+      <h2>Zavolejte si o nezávaznou cenovou nabídku <span class="pill">zdarma!</span></h2>
+      <a class="bigphone ring" href="tel:+420724953397"><svg><use href="#i-phone"/></svg>724 953 397</a>
+      <div class="final-cta">
+        <a class="btn btn-y" href="tel:+420724953397"><svg><use href="#i-phone"/></svg>Zavolat hned</a>
+        <a class="btn btn-w" href="https://wa.me/420724953397?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20nez%C3%A1vaznou%20cenovou%20nab%C3%ADdku." target="_blank" rel="noopener"><svg class="wa"><use href="#i-wa"/></svg>Napsat na WhatsApp</a>
+        <a class="btn btn-o" href="mailto:lkm.malovani@seznam.cz"><svg><use href="#i-mail"/></svg>lkm.malovani@seznam.cz</a>
+      </div>
+    </div>
+    <div class="final-art" aria-hidden="true">
+      <svg class="swipe2" viewBox="0 0 600 300"><path filter="url(#brush)" fill="#FBBA00" d="M20 190 C150 150 330 120 590 84 L586 126 L594 160 C380 186 200 216 32 256 L40 226 Z"/></svg>
+      <img src="mascot.webp" width="520" height="660" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<style>
+.contact-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,3vw,40px);align-items:start;margin-top:48px}
+.ccard{background:var(--navy);color:#fff;border-radius:28px;padding:clamp(26px,3vw,38px);position:relative;overflow:hidden}
+.ccard-top{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.avatar{width:92px;height:92px;border-radius:50%;background:var(--y);overflow:hidden;flex:none;border:3px solid rgba(255,255,255,.9)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.ccard-top b{display:block;font:800 32px/1 var(--disp);text-transform:uppercase}
+.ccard-top span{color:rgba(255,255,255,.75);font-size:15.5px}
+.crow{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:600;font-size:clamp(17px,1.5vw,19px);overflow-wrap:anywhere}
+.crow .ci{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none;transition:background-color .2s}
+.crow .ci svg{width:22px;height:22px}
+.crow:hover .ci{background:var(--y);color:var(--navy)}
+.crow small{display:block;font-weight:500;font-size:14px;color:rgba(255,255,255,.65)}
+.ccard .legal{margin-top:20px;font-size:14px;color:rgba(255,255,255,.62)}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 16px;background:#fff;border:2px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,38px)}
+.form h3{grid-column:1/-1;font-size:clamp(28px,2.4vw,34px);color:var(--navy)}
+.fld{display:grid;gap:7px;font-weight:600;font-size:15.5px;color:var(--navy)}
+.fld.full{grid-column:1/-1}
+.fld em{font-style:normal;color:var(--muted);font-weight:500}
+.fld input,.fld select,.fld textarea{width:100%;font:500 16px/1.4 var(--body);color:var(--ink);padding:13px 16px;min-height:54px;border:2px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.fld textarea{min-height:120px;resize:vertical}
+.fld select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23002349' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") right 14px center/20px no-repeat;padding-right:44px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(251,186,0,.45)}
+.fld.bad input{border-color:#c0352b}
+.fld .err{color:#b42318;font-size:14px;font-weight:600;display:none}
+.fld.bad .err{display:block}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.form-foot p{font-size:14px;color:var(--muted);flex:1 1 220px}
+.ready{grid-column:1/-1;display:none;border-radius:20px;background:#fff7dc;border:2px solid var(--y);padding:22px}
+.ready.show{display:block;animation:fadeUp .5s both}
+.ready b{display:block;font:800 26px/1.05 var(--disp);text-transform:uppercase;color:var(--navy);margin-bottom:6px}
+.ready p{color:var(--muted);margin-bottom:16px}
+.ready .row{display:flex;flex-wrap:wrap;gap:10px}
+.ready .btn{min-height:50px;font-size:16px}
+.ready .btn-g{background:#1faa52;color:#fff}
+.ready .btn-g:hover{background:#178a42}
+.copyok{font-size:14px;font-weight:600;color:#1a7f3c;margin-left:4px}
+@media (max-width:900px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.form{grid-template-columns:minmax(0,1fr)}.form-foot .btn{flex:1 1 100%}}
+</style>
+<section class="band" id="kontakt">
+  <div class="wrap">
+    <h2>Napište mi, co potřebujete</h2>
+    <p class="lead">Vyplňte pár řádků a poptávku mi pošlete jedním klepnutím. Nebo rovnou zavolejte, nabídka je vždy zdarma.</p>
+    <div class="contact-grid">
+      <aside class="ccard">
+        <div class="ccard-top">
+          <span class="avatar"><img src="lukas-avatar.webp" width="240" height="240" alt="Maskot LKM" loading="lazy"></span>
+          <div><b>Lukáš Křivský</b><span>LKM – Servis pro váš domov</span></div>
+        </div>
+        <a class="crow" href="tel:+420724953397"><span class="ci"><svg><use href="#i-phone"/></svg></span><span><small>Telefon</small>724 953 397</span></a>
+        <a class="crow" href="https://wa.me/420724953397" target="_blank" rel="noopener"><span class="ci"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp, třeba i s fotkami</small>724 953 397</span></a>
+        <a class="crow" href="mailto:lkm.malovani@seznam.cz"><span class="ci"><svg><use href="#i-mail"/></svg></span><span><small>E-mail</small>lkm.malovani@seznam.cz</span></a>
+        <p class="legal">IČO 76103161</p>
+      </aside>
+      <form class="form" id="form" novalidate>
+        <h3>Nezávazná poptávka</h3>
+        <label class="fld" id="f-jmeno">Jméno<input name="jmeno" autocomplete="name" required><span class="err">Vyplňte prosím jméno.</span></label>
+        <label class="fld" id="f-tel">Telefon<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" required><span class="err">Zadejte telefon, ať se vám můžu ozvat.</span></label>
+        <label class="fld">Co potřebujete<select name="sluzba" id="svcSelect">
+          <option>Malování a natěry</option>
+          <option>Dekorativní stěrka</option>
+          <option>Elektro, voda nebo montáž</option>
+          <option>Něco jiného</option>
+        </select></label>
+        <label class="fld"><span>Kde <em>(obec)</em></span><input name="misto" autocomplete="address-level2"></label>
+        <label class="fld full"><span>Popište zakázku <em>(nepovinné)</em></span><textarea name="zprava" placeholder="Např. vymalovat 2 pokoje a chodbu, cca 60 m², nejlépe v březnu."></textarea></label>
+        <div class="form-foot">
+          <button class="btn btn-y" type="submit">Připravit poptávku</button>
+          <p>Údaje použiji jen k vyřízení vaší poptávky.</p>
+        </div>
+        <div class="ready" id="ready" tabindex="-1">
+          <b id="readyT">Poptávka je připravená</b>
+          <p id="readyP">Odešlete ji jedním klepnutím přes WhatsApp nebo e-mail. Ozvu se vám co nejdřív.</p>
+          <div class="row" id="readyRow">
+            <a class="btn btn-g" id="sendWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Odeslat přes WhatsApp</a>
+            <a class="btn btn-n" id="sendMail" href="#"><svg><use href="#i-mail"/></svg>Odeslat e-mailem</a>
+            <button class="btn btn-ol" type="button" id="copyBtn">Zkopírovat text</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ PATIČKA ============ -->
+<style>
+.ftr{background:var(--navy-d);color:rgba(255,255,255,.78);padding:64px 0 32px;font-size:16px}
+.ftr-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.ftr h4{margin:0 0 14px;font:800 22px/1 var(--disp);text-transform:uppercase;color:#fff}
+.ftr ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ftr a{text-decoration:none;color:rgba(255,255,255,.85)}
+.ftr a:hover{color:var(--y)}
+.ftr .logo{margin-bottom:18px}
+.ftr .logo img{height:84px}
+.ftr-legal{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:rgba(255,255,255,.6)}
+.mbar{display:none}
+@media (max-width:760px){
+  .ftr-grid{grid-template-columns:minmax(0,1fr)}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(0,26,56,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 -10px 30px -12px rgba(0,0,0,.5);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .mbar.show{transform:none}
+  .mbar .btn{min-height:52px;padding:0 12px;font-size:16px}
+  .ftr{padding-bottom:110px}
+}
+</style>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <a class="logo ftr-logo" href="#top" aria-label="LKM – Servis pro váš domov, na začátek stránky"><img src="img/logo/lkm-tmave.svg" width="577" height="196" alt=""></a>
+        <p>Malířské a natěračské práce, dekorativní a betonové stěrky, drobné elektro a instalatérské práce a montáže. Pro domácnosti, bytové domy i firmy.</p>
+      </div>
+      <div>
+        <h4>Služby</h4>
+        <ul><li><a href="#sluzby">Malování a natěry</a></li><li><a href="#sterky">Dekorativní stěrky</a></li><li><a href="#sluzby">Elektro, voda a montáže</a></li><li><a href="#otazky">Časté otázky</a></li></ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul><li><a href="tel:+420724953397">724 953 397</a></li><li><a href="mailto:lkm.malovani@seznam.cz">lkm.malovani@seznam.cz</a></li><li><a href="https://wa.me/420724953397" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+      </div>
+    </div>
+    <div class="ftr-legal">
+      <span>© <span id="yr">2027</span> Lukáš Křivský, IČO 76103161. Fyzická osoba podnikající dle živnostenského zákona.</span>
+      <a href="#top">Zpět nahoru</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn-y ring" href="tel:+420724953397"><svg><use href="#i-phone"/></svg>Zavolat</a>
+  <a class="btn btn-w" href="https://wa.me/420724953397?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20nez%C3%A1vaznou%20cenovou%20nab%C3%ADdku." target="_blank" rel="noopener"><svg class="wa"><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
+
+<script>
+{
+/* ====== NASTAVENÍ ====== */
+const CONFIG = {
+  phone: '724 953 397',
+  whatsapp: '420724953397',
+  email: 'lkm.malovani@seznam.cz',
+  // Volitelné: URL služby pro formuláře (např. Formspree / Web3Forms). Když je vyplněná,
+  // formulář poptávku rovnou odešle. Když je prázdná, nabídne odeslání přes WhatsApp / e-mail.
+  formEndpoint: ''
+};
+// Hotové zakázky. Fotky jsou ve složce img/realizace/ (velké: pX-NN.webp, náhled: pX-cover.webp).
+// Nová zakázka = nový záznam. cat: 'bd' společné prostory, 'byt' byty a domy, 'nat' natěry, 'firma' firmy.
+const PROJECTS = [
+  { id: 'p1', cat: 'bd', tall: true, title: 'Sklepy, chodby a schodiště bytového domu', text: 'Dvoubarevná výmalba se žlutým soklem a natřené zábradlí.', alt: 'Schodiště bytového domu se žlutým soklem',
+    photos: [['p1-01.webp', 1050, 1400], ['p1-02.webp', 1050, 1400], ['p1-03.webp', 1050, 1400], ['p1-04.webp', 1050, 1400], ['p1-05.webp', 1050, 1400], ['p1-06.webp', 1050, 1400], ['p1-07.webp', 1050, 1400], ['p1-08.webp', 1050, 1400], ['p1-09.webp', 1050, 1400], ['p1-10.webp', 1050, 1400]] },
+  { id: 'p6', cat: 'nat', tall: false, title: 'Natěr plotu, brány a branky', text: 'Venkovní natěračské práce na dřevěném plotě.', alt: 'Natřená dřevěná brána u rodinného domu',
+    photos: [['p6-01.webp', 1400, 1050], ['p6-02.webp', 1400, 1050], ['p6-03.webp', 1400, 1050], ['p6-04.webp', 1050, 1400], ['p6-05.webp', 1050, 1400], ['p6-06.webp', 1400, 1050], ['p6-07.webp', 1400, 1050], ['p6-08.webp', 1400, 1050], ['p6-09.webp', 1050, 1400]] },
+  { id: 'p2', cat: 'byt', tall: false, title: 'Výmalba bytu', text: 'Pokoje, kuchyň i chodba v čisté bílé.', alt: 'Vymalovaný pokoj s oknem',
+    photos: [['p2-01.webp', 1050, 1400], ['p2-02.webp', 1050, 1400], ['p2-03.webp', 1050, 1400], ['p2-04.webp', 1050, 1400], ['p2-05.webp', 1050, 1400], ['p2-06.webp', 1050, 1400], ['p2-07.webp', 1050, 1400]] },
+  { id: 'p4', cat: 'byt', tall: false, title: 'Výmalba panelového bytu', text: 'Světlé pokoje a chodba připravené k bydlení.', alt: 'Vymalovaný pokoj v panelovém bytě',
+    photos: [['p4-01.webp', 1400, 1050], ['p4-02.webp', 1400, 1050], ['p4-03.webp', 1050, 1400], ['p4-04.webp', 1050, 1400], ['p4-05.webp', 1050, 1400], ['p4-06.webp', 1050, 1400], ['p4-07.webp', 1400, 1050]] },
+  { id: 'p7', cat: 'firma', tall: false, title: 'Kancelářské prostory', text: 'Malování kanceláře pro firmu.', alt: 'Vymalovaná kancelář',
+    photos: [['p7-01.webp', 1400, 1050], ['p7-02.webp', 1400, 1050], ['p7-03.webp', 1400, 1050], ['p7-04.webp', 1400, 1050], ['p7-05.webp', 1400, 1050]] },
+  { id: 'p3', cat: 'byt', tall: false, title: 'Rodinný dům: schodiště a podkroví', text: 'Světlé stěny schodiště, chodby i podkroví.', alt: 'Vymalované schodiště v rodinném domě',
+    photos: [['p3-01.webp', 1050, 1400], ['p3-02.webp', 1050, 1400], ['p3-03.webp', 1050, 1400], ['p3-04.webp', 1050, 1400], ['p3-05.webp', 1050, 1400]] },
+  { id: 'p5', cat: 'byt', tall: false, title: 'Pokoj v pudrově růžové', text: 'Malba v barvě podle přání zákazníka.', alt: 'Pokoj vymalovaný pudrově růžovou barvou',
+    photos: [['p5-01.webp', 1400, 1050], ['p5-02.webp', 1050, 1400]] }
+];
+const CATS = [['all', 'Vše'], ['byt', 'Byty a domy'], ['bd', 'Společné prostory'], ['nat', 'Natěry'], ['firma', 'Kanceláře']];
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ====== Hlavička, menu, mobilní lišta ====== */
+const hdr = $('#hdr'), mbar = $('#mbar'), burger = $('#burger');
+const onScroll = () => {
+  const y = scrollY;
+  hdr.classList.toggle('is-s', y > 30);
+  mbar.classList.toggle('show', y > innerHeight * 0.55);
+};
+burger.addEventListener('click', () => {
+  const open = !document.body.classList.contains('menu-open');
+  document.body.classList.toggle('menu-open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Zavřít menu' : 'Otevřít menu');
+  if (open) hdr.classList.add('is-s'); else onScroll();
+});
+$$('#mnav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); }));
+
+/* ====== Bublina maskota ====== */
+const say = $('#say');
+const lines = ['Vymalovat byt?', 'Betonovou stěrku?', 'Benátský štuk?', 'Natřít zábradlí?', 'Zapojit nové světlo?', 'Vyměnit baterii?', 'Smontovat skříň?', 'Pověsit garnýž?', 'S čím vám pomůžu?'];
+if (!reduce && say) {
+  let li = 0;
+  const type = (txt, i = 0) => {
+    say.textContent = txt.slice(0, i);
+    if (i < txt.length) setTimeout(() => type(txt, i + 1), 55 + Math.random() * 40);
+    else setTimeout(() => erase(txt, txt.length), 1700);
+  };
+  const erase = (txt, i) => {
+    say.textContent = txt.slice(0, i);
+    if (i > 0) setTimeout(() => erase(txt, i - 1), 26);
+    else { li = (li + 1) % lines.length; setTimeout(() => type(lines[li]), 250); }
+  };
+  setTimeout(() => erase(say.textContent, say.textContent.length), 3600);
+}
+
+/* ====== Váleček ====== */
+const roll = $('#roll');
+const paintRoll = () => {
+  if (!roll) return;
+  if (reduce) { roll.style.setProperty('--p', '100%'); return; }
+  const r = roll.getBoundingClientRect(), vh = innerHeight;
+  let p = (vh * 0.92 - r.top) / (vh * 0.62);
+  p = Math.max(0, Math.min(1, p));
+  roll.style.setProperty('--p', (p * 100).toFixed(2) + '%');
+  roll.style.setProperty('--rot', (p * 1400).toFixed(0) + 'px');
+};
+let ticking = false;
+addEventListener('scroll', () => {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => { onScroll(); paintRoll(); ticking = false; });
+}, { passive: true });
+addEventListener('resize', paintRoll);
+onScroll(); paintRoll();
+
+/* ====== Odhalování při scrollu ====== */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.25 });
+$$('.rv, #steps').forEach(el => io.observe(el));
+
+/* ====== Textury stěn (SVG ilustrace) ====== */
+const svgUri = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+const noise = (id, freq, oct, seed, color, a, b, type = 'fractalNoise') =>
+  `<filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="${type}" baseFrequency="${freq}" numOctaves="${oct}" seed="${seed}"/><feColorMatrix values="0 0 0 0 ${color[0]} 0 0 0 0 ${color[1]} 0 0 0 0 ${color[2]} 0 0 0 ${a} ${b}"/></filter>`;
+const hex = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(3));
+const R = (f, extra = '') => `<rect width="800" height="520" filter="url(#${f})" ${extra}/>`;
+
+const room = (wall, before) => {
+  const board = before ? '#d6c8aa' : '#f5f3ee';
+  const outlet = before
+    ? `<g transform="rotate(7 664 352)"><rect x="642" y="330" width="44" height="44" rx="7" fill="#e6d6a8" stroke="#a8956a" stroke-width="1.5"/><circle cx="656" cy="352" r="3.4" fill="#4b3f2c"/><circle cx="672" cy="352" r="3.4" fill="#4b3f2c"/><path d="M648 335l14 12 6 22" stroke="#7a6844" stroke-width="1.1" fill="none"/></g>`
+    : `<rect x="642" y="330" width="44" height="44" rx="7" fill="#fbfbfa" stroke="#d5d5d2" stroke-width="1.5"/><rect x="649" y="337" width="30" height="30" rx="15" fill="#f0f0ee"/><circle cx="657" cy="352" r="3.2" fill="#555"/><circle cx="671" cy="352" r="3.2" fill="#555"/><rect x="662.5" y="339" width="3" height="6" rx="1.5" fill="#999"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice"><defs>
+  ${noise('fw', '.004 .16', 3, 5, hex('#5a3c1e'), 1.4, -.55)}
+  <linearGradient id="lt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+  <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+  </defs>${wall}
+  <rect width="800" height="448" fill="url(#lt)"/>
+  ${outlet}
+  <rect y="440" width="800" height="18" fill="${board}"/><rect y="440" width="800" height="2" fill="#000" opacity=".12"/>
+  <rect y="458" width="800" height="62" fill="#b88d5d"/><rect y="458" width="800" height="62" filter="url(#fw)"/>
+  <path d="M0 478H800M0 499H800M130 458v20M420 458v20M690 458v20M60 478v21M300 478v21M560 478v21M210 499v21M480 499v21M740 499v21" stroke="#6e4c28" stroke-opacity=".45" stroke-width="1.4"/>
+  <rect y="458" width="800" height="62" fill="url(#fl)"/></svg>`;
+};
+
+const WALLS = {
+  before: () => `<defs>${noise('a1', '.007', 4, 11, hex('#6e5634'), 1.7, -.78)}${noise('a2', '.9', 2, 2, hex('#4a3e2c'), .55, -.17)}${noise('a3', '.02', 3, 4, hex('#fbf6ea'), 1.5, -.72)}
+    <linearGradient id="dirt" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#5c4a2e" stop-opacity="0"/><stop offset="1" stop-color="#5c4a2e" stop-opacity=".38"/></linearGradient></defs>
+    <rect width="800" height="520" fill="#d9caa9"/>${R('a1')}${R('a3')}${R('a2')}
+    <rect x="132" y="96" width="150" height="112" fill="#e9dfc9" opacity=".75"/><rect x="132" y="96" width="150" height="112" fill="none" stroke="#9c8a66" stroke-opacity=".35"/>
+    <circle cx="207" cy="84" r="3" fill="#3f3322"/><circle cx="520" cy="150" r="2.4" fill="#3f3322"/><circle cx="548" cy="156" r="2.4" fill="#3f3322"/>
+    <path d="M420 190l40-12 30 16 8 34-26 22-46-4-14-30z" fill="#efe7d5" stroke="#8f7c58" stroke-width="1.3"/>
+    <path d="M70 0l12 34-8 26 16 30-6 34 14 28-4 36M86 90l26 10 10 22M560 0l-8 30 10 22-14 34 6 26-10 30M548 86l-28 14" fill="none" stroke="#4f412c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+    <path d="M300 330l34 8 18-10 30 16 22-6 26 14" fill="none" stroke="#4f412c" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+    <rect width="800" height="448" fill="url(#dirt)"/>`,
+  beton: () => `<defs>${noise('b1', '.0045', 4, 3, hex('#3d3c39'), 1.5, -.6)}${noise('b2', '.011', 3, 9, hex('#e6e4df'), 1.4, -.62)}${noise('b3', '.75', 2, 4, hex('#2d2c2a'), .7, -.22)}
+    <filter id="b4" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="1" seed="6"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .19 0 0 0 9 -6.1"/></filter></defs>
+    <rect width="800" height="520" fill="#a9a7a0"/>${R('b1')}${R('b2')}${R('b3')}${R('b4', 'opacity=".55"')}
+    <path d="M0 150Q200 120 400 160T800 130M0 300Q260 270 520 310T800 290" stroke="#fff" stroke-opacity=".05" stroke-width="40" fill="none"/>`,
+  stuk: () => `<defs>${noise('s1', '.0025 .006', 5, 21, hex('#7c6a52'), 1.8, -.82)}${noise('s2', '.004 .009', 5, 5, hex('#f6f0e4'), 1.8, -.78)}
+    <filter id="s3" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency=".003 .011" numOctaves="3" seed="30"/><feColorMatrix values="0 0 0 0 .44 0 0 0 0 .38 0 0 0 0 .3 -2.2 0 0 0 .55"/></filter>
+    <filter id="s4" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="3" seed="2" result="n"/><feSpecularLighting in="n" surfaceScale="5" specularConstant=".9" specularExponent="22" lighting-color="#fff"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting></filter>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2=".6"><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <rect width="800" height="520" fill="#c7b79e"/>${R('s1')}${R('s2')}${R('s3')}${R('s4', 'opacity=".28"')}<rect width="800" height="448" fill="url(#gl)"/>`,
+  malba: c => `<defs>${noise('m1', '.05 .004', 2, 8, ['0', '0', '0'], .9, -.38)}${noise('m2', '.8', 2, 3, ['0', '0', '0'], .35, -.12)}
+    <radialGradient id="ml" cx=".18" cy=".1" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <rect width="800" height="520" fill="${c}"/>${R('m1', 'opacity=".18"')}${R('m2')}<rect width="800" height="448" fill="url(#ml)"/>`
+};
+
+const FIN = {
+  beton: { name: 'Betonová stěrka', text: 'Vzhled pohledového betonu bez betonování. Stěrka se nanáší ručně v několika vrstvách, takže každá stěna je originál s jemnou kresbou a matným povrchem.', fits: ['Obývák', 'Stěna za televizí', 'Chodba', 'Kancelář a provozovna'] },
+  stuk: { name: 'Benátský štuk', text: 'Hladký štuk s hloubkou a jemným leskem, který připomíná leštěný mramor. Nanáší se v tenkých vrstvách a ručně se leští. Luxusní povrch, který na první pohled pozná každá návštěva.', fits: ['Obývák', 'Ložnice', 'Vstupní hala', 'Reprezentativní prostory'] },
+  malba: { name: 'Malba v barvě', text: 'Klasická malba v odstínu, který si vyberete. Nejdřív opravím praskliny a díry a připravím podklad, aby barva držela a stěna byla rovná a čistá.', fits: ['Celý byt nebo dům', 'Dětský pokoj', 'Chodby a schodiště', 'Kanceláře'], svc: 'Malování a natěry' }
+};
+const COLORS = [['Lněná bílá', '#eeeae1'], ['Šalvějová', '#a9b49c'], ['Holubí šedá', '#a9abad'], ['Půlnoční modrá', '#2b3f5f'], ['Hořčičná', '#d6a640'], ['Pudrová', '#e2c4bc']];
+
+const baAfter = $('#baAfter'), baBefore = $('#baBefore'), ba = $('#ba'), range = $('#baRange'), chips = $('#chips');
+let wallColor = COLORS[1][1];
+if (baAfter) {
+  baBefore.src = svgUri(room(WALLS.before(), true));
+  const setFin = k => {
+    const f = FIN[k];
+    baAfter.src = svgUri(room(k === 'malba' ? WALLS.malba(wallColor) : WALLS[k](), false));
+    $('#finName').textContent = f.name; $('#finText').textContent = f.text;
+    $('#finFits').innerHTML = f.fits.map(x => `<li>${x}</li>`).join('');
+    $('#finCta').dataset.svc = f.svc || 'Dekorativní stěrka';
+    chips.hidden = k !== 'malba';
+    $$('.tab').forEach(t => { const on = t.dataset.fin === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) $('#finPanel').setAttribute('aria-labelledby', t.id); });
+  };
+  const tabs = $$('.tab');
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => setFin(t.dataset.fin));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return; e.preventDefault();
+      const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); setFin(n.dataset.fin);
+    });
+  });
+  chips.insertAdjacentHTML('beforeend', COLORS.map(([n, c], i) => `<button class="chip" type="button" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${i === 1}" data-c="${c}"></button>`).join(''));
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    wallColor = b.dataset.c; $$('.chip', chips).forEach(x => x.setAttribute('aria-pressed', x === b));
+    baAfter.src = svgUri(room(WALLS.malba(wallColor), false));
+  });
+  setFin('beton');
+  const setX = v => ba.style.setProperty('--x', v + '%');
+  range.addEventListener('input', () => setX(range.value));
+  // jednorázová nápověda, že se dá posouvat
+  if (!reduce) {
+    const hint = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return; hint.disconnect();
+      const t0 = performance.now(), dur = 2200;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur);
+        const v = 50 + Math.sin(k * Math.PI * 2) * 22 * (1 - k);
+        setX(v.toFixed(1)); range.value = Math.round(v);
+        if (k < 1 && document.activeElement !== range) requestAnimationFrame(step); else if (k >= 1) setX(50);
+      };
+      setTimeout(() => requestAnimationFrame(step), 300);
+    }, { threshold: 0.6 });
+    hint.observe(ba);
+  }
+  const sw = $('#cardSwatch');
+  if (sw) sw.src = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" preserveAspectRatio="xMidYMid slice">${WALLS.stuk()}</svg>`);
+}
+
+/* ====== Předvyplnění služby z tlačítek ====== */
+const sel = $('#svcSelect');
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-svc]'); if (!a || !sel) return;
+  const v = a.dataset.svc; if ([...sel.options].some(o => o.value === v)) sel.value = v;
+});
+
+/* ====== Formulář ====== */
+const form = $('#form'), ready = $('#ready');
+let lastMsg = '';
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  const okName = d.jmeno.trim().length > 1, okTel = d.telefon.replace(/\D/g, '').length >= 9;
+  $('#f-jmeno').classList.toggle('bad', !okName); $('#f-tel').classList.toggle('bad', !okTel);
+  if (!okName || !okTel) { (okName ? form.telefon : form.jmeno).focus(); return; }
+  lastMsg = `Dobrý den, mám zájem o nezávaznou cenovou nabídku.\n\nSlužba: ${d.sluzba}\nJméno: ${d.jmeno.trim()}\nTelefon: ${d.telefon.trim()}` + (d.misto.trim() ? `\nMísto: ${d.misto.trim()}` : '') + (d.zprava.trim() ? `\n\n${d.zprava.trim()}` : '');
+  if (CONFIG.formEndpoint) {
+    try {
+      const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...d, zprava_cela: lastMsg }) });
+      if (!r.ok) throw 0;
+      $('#readyT').textContent = 'Děkuji, poptávka je odeslaná';
+      $('#readyP').textContent = 'Ozvu se vám co nejdřív na uvedený telefon.';
+      $('#readyRow').hidden = true; ready.classList.add('show'); ready.focus(); form.reset(); return;
+    } catch { /* při chybě nabídneme WhatsApp / e-mail */ }
+  }
+  $('#sendWa').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lastMsg)}`;
+  $('#sendMail').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Poptávka z webu – ' + d.sluzba)}&body=${encodeURIComponent(lastMsg)}`;
+  ready.classList.add('show'); ready.focus({ preventScroll: true });
+  ready.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+});
+$$('#form input').forEach(i => i.addEventListener('input', () => i.closest('.fld').classList.remove('bad')));
+$('#copyBtn').addEventListener('click', async () => {
+  const b = $('#copyBtn');
+  try { await navigator.clipboard.writeText(lastMsg); b.textContent = 'Zkopírováno'; }
+  catch { b.textContent = 'Kopírování nejde, napište prosím ručně'; }
+  setTimeout(() => b.textContent = 'Zkopírovat text', 2500);
+});
+
+/* ====== Realizace ====== */
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const IMG = 'img/realizace/';
+const fotky = n => n === 1 ? '1 fotka' : n < 5 ? `${n} fotky` : `${n} fotek`;
+const cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const grid = $('#galGrid'), filters = $('#filters');
+if (grid && PROJECTS.length) {
+  grid.innerHTML = PROJECTS.map(p => `<button class="pj${p.tall ? ' tall' : ''}" type="button" data-id="${esc(p.id)}" data-cat="${esc(p.cat)}" aria-label="${esc(p.title)}, ${fotky(p.photos.length)}">
+      <img src="${IMG}${esc(p.id)}-cover.webp" alt="${esc(p.alt)}" loading="lazy">
+      <span class="pj-n">${cam}${fotky(p.photos.length)}</span>
+      <span class="pj-t"><b>${esc(p.title)}</b><span>${esc(p.text)}</span></span>
+    </button>`).join('') + `<div class="pj-cta"><div><span class="av"><img src="lukas-avatar.webp" alt="" loading="lazy"></span><b>Chcete taky takový výsledek?</b><p>Zavolejte, nebo mi pošlete fotky prostoru přes WhatsApp. Nabídka je zdarma.</p></div>
+      <div class="pj-acts"><a class="btn btn-y" href="tel:+420724953397"><svg><use href="#i-phone"/></svg>724 953 397</a><a class="btn btn-o" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Poslat fotky</a></div></div>`;
+  const count = c => c === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.cat === c).length;
+  filters.innerHTML = CATS.filter(([c]) => count(c)).map(([c, n], i) => `<button class="flt" type="button" data-cat="${c}" aria-pressed="${i === 0}">${n}<span>${count(c)}</span></button>`).join('');
+  filters.addEventListener('click', e => {
+    const b = e.target.closest('.flt'); if (!b) return;
+    const c = b.dataset.cat;
+    $$('.flt', filters).forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('.pj', grid).forEach(el => { el.hidden = c !== 'all' && el.dataset.cat !== c; });
+  });
+
+  /* prohlížeč fotek */
+  const lb = $('#lb'), track = $('#lbTrack'), idx = $('#lbIdx'), prev = $('#lbPrev'), next = $('#lbNext');
+  let cur = null, opener = null;
+  const at = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+  const upd = () => { const i = at(), n = cur.photos.length; idx.textContent = `${i + 1} / ${n}`; prev.disabled = i <= 0; next.disabled = i >= n - 1; };
+  const go = d => track.scrollTo({ left: (at() + d) * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  const open = (p, btn) => {
+    cur = p; opener = btn;
+    $('#lbTitle').textContent = p.title; $('#lbText').textContent = p.text;
+    track.innerHTML = p.photos.map(([f, w, h], i) => `<div class="lb-slide"><img src="${IMG}${esc(f)}" width="${w}" height="${h}" alt="${esc(p.alt)}, fotka ${i + 1}"${i > 1 ? ' loading="lazy"' : ''} decoding="async"></div>`).join('');
+    if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+    document.documentElement.style.overflow = 'hidden';
+    track.scrollLeft = 0; upd(); track.focus({ preventScroll: true });
+  };
+  const close = () => { if (lb.open) lb.close(); };
+  lb.addEventListener('close', () => { document.documentElement.style.overflow = ''; track.innerHTML = ''; if (opener) opener.focus({ preventScroll: true }); });
+  grid.addEventListener('click', e => { const b = e.target.closest('.pj'); if (b) open(PROJECTS.find(p => p.id === b.dataset.id), b); });
+  $('#lbClose').addEventListener('click', close);
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  let st; track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(upd, 60); }, { passive: true });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-slide')) close(); });
+  addEventListener('resize', () => { if (lb.open) track.scrollLeft = at() * track.clientWidth; });
+}
+
+$('#yr').textContent = Math.max(2027, new Date().getFullYear());
+}
+</script>
+</body>
+</html>
